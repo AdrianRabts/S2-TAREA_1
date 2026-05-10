@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Estudiantes</title>
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <h1>Portal Académico</h1>
+            <p>Sistema de Registro Estudiantil</p>
+        </div>
+        <nav class="navegacion">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#informacion">Información</a></li>
+                <li><a href="#registro">Registro</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="inicio" class="bienvenida">
+            <h2>Bienvenido al Portal de Registro</h2>
+            <p>Completa el formulario para inscribirte en nuestro programa académico. Todos los campos marcados con <span class="requerido">*</span> son obligatorios.</p>
+            <button id="btn-mostrar-info" class="boton-secundario">Ver más información</button>
+
+            <article id="panel-info" class="panel-informacion oculto">
+                <h3>Requisitos de Inscripción</h3>
+                <ul>
+                    <li>Ser mayor de 17 años</li>
+                    <li>Contar con título de bachiller</li>
+                    <li>Correo electrónico activo</li>
+                    <li>Contraseña de mínimo 8 caracteres</li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="informacion" class="estadisticas">
+            <div class="tarjeta">
+                <h3>5,000+</h3>
+                <p>Estudiantes registrados</p>
+            </div>
+            <div class="tarjeta">
+                <h3>12</h3>
+                <p>Carreras disponibles</p>
+            </div>
+            <div class="tarjeta">
+                <h3>100%</h3>
+                <p>Modalidad en línea</p>
+            </div>
+        </section>
+
+        <section id="registro" class="seccion-formulario">
+            <h2>Formulario de Registro</h2>
+
+            <div id="mensaje-exito" class="mensaje-exito oculto">
+                <p>Tu registro fue enviado correctamente. Pronto recibiras un correo de confirmacion.</p>
+            </div>
+
+            <form id="formulario-registro" action="procesar.php" method="POST" novalidate>
+
+                <fieldset class="grupo-campos">
+                    <legend>Datos Personales</legend>
+
+                    <div class="campo">
+                        <label for="nombre">Nombre completo <span class="requerido">*</span></label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Perez" maxlength="80">
+                        <span class="error" id="error-nombre"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="edad">Edad <span class="requerido">*</span></label>
+                        <input type="number" id="edad" name="edad" placeholder="Ej: 20" min="17" max="80">
+                        <span class="error" id="error-edad"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">Correo electrónico <span class="requerido">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com">
+                        <span class="error" id="error-email"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="contrasena">Contraseña <span class="requerido">*</span></label>
+                        <input type="password" id="contrasena" name="contrasena" placeholder="Mínimo 8 caracteres">
+                        <span class="error" id="error-contrasena"></span>
+                    </div>
+
+                </fieldset>
+
+                <fieldset class="grupo-campos">
+                    <legend>Datos Académicos</legend>
+
+                    <div class="campo">
+                        <label for="carrera">Carrera de interés <span class="requerido">*</span></label>
+                        <select id="carrera" name="carrera">
+                            <option value="">-- Selecciona una carrera --</option>
+                            <option value="sistemas">Ingeniería en Sistemas</option>
+                            <option value="civil">Ingeniería Civil</option>
+                            <option value="administracion">Administración de Empresas</option>
+                            <option value="medicina">Medicina</option>
+                            <option value="derecho">Derecho</option>
+                        </select>
+                        <span class="error" id="error-carrera"></span>
+                    </div>
+
+                    <div class="campo">
+                        <p class="etiqueta-grupo">Modalidad de estudio <span class="requerido">*</span></p>
+                        <div class="grupo-radio">
+                            <label class="opcion-radio">
+                                <input type="radio" name="modalidad" value="presencial"> Presencial
+                            </label>
+                            <label class="opcion-radio">
+                                <input type="radio" name="modalidad" value="semipresencial"> Semipresencial
+                            </label>
+                            <label class="opcion-radio">
+                                <input type="radio" name="modalidad" value="online"> En línea
+                            </label>
+                        </div>
+                        <span class="error" id="error-modalidad"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Mensaje adicional</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe aquí cualquier consulta o comentario adicional..."></textarea>
+                    </div>
+
+                </fieldset>
+
+                <fieldset class="grupo-campos">
+                    <legend>Confirmación</legend>
+
+                    <div class="campo campo-check">
+                        <label class="opcion-check">
+                            <input type="checkbox" id="terminos" name="terminos">
+                            Acepto los términos y condiciones del portal académico <span class="requerido">*</span>
+                        </label>
+                        <span class="error" id="error-terminos"></span>
+                    </div>
+
+                    <div class="campo campo-check">
+                        <label class="opcion-check">
+                            <input type="checkbox" id="noticias" name="noticias">
+                            Deseo recibir noticias y novedades académicas por correo
+                        </label>
+                    </div>
+
+                </fieldset>
+
+                <div class="acciones-formulario">
+                    <button type="reset" class="boton-secundario">Limpiar</button>
+                    <button type="submit" class="boton-primario">Enviar registro</button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer id="contacto" class="pie-pagina">
+        <div class="pie-columnas">
+            <div class="pie-col">
+                <h4>Portal Académico</h4>
+                <p>Sistema de registro estudiantil en línea.</p>
+            </div>
+            <div class="pie-col">
+                <h4>Contacto</h4>
+                <p>info@portalacademico.edu.ec</p>
+                <p>+593 99 000 0000</p>
+            </div>
+            <div class="pie-col">
+                <h4>Horario de atención</h4>
+                <p>Lunes a Viernes</p>
+                <p>08:00 - 17:00</p>
+            </div>
+        </div>
+        <p class="pie-derechos">&copy; 2026 Portal Académico. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
